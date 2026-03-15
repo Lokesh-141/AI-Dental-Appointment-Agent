@@ -1,7 +1,8 @@
 """
 Dental Appointment System — powered by LangGraph + Grok-4 (xAI)
 """
-
+import warnings
+warnings.filterwarnings("ignore", message=".*Pydantic V1 functionality.*")
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -11,7 +12,7 @@ from dental_agent.agent import dental_graph
 BANNER = """
 ╔══════════════════════════════════════════════════════════╗
 ║         Dental Appointment Management System             ║
-║         Powered by LangGraph + Grok-4 (xAI)              ║
+║         Powered by LangGraph + Groq (LLaMA 3)            ║
 ╚══════════════════════════════════════════════════════════╝
 Examples:
   • Show available slots for an orthodontist
@@ -22,7 +23,6 @@ Examples:
 
 Type 'quit' to exit.
 """
-
 
 def run():
     print(BANNER)

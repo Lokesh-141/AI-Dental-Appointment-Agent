@@ -1,4 +1,5 @@
 import pandas as pd
+from typing import Optional
 from langchain_core.tools import tool
 from dental_agent.config.settings import CSV_PATH, DATE_FORMAT
 
@@ -21,9 +22,9 @@ def _load_df() -> pd.DataFrame:
 
 @tool
 def get_available_slots(
-    specialization: str = "",
-    doctor_name: str = "",
-    date_filter: str = "",
+    specialization: Optional[str] = "",
+    doctor_name: Optional[str] = "",
+    date_filter: Optional[str] = "",
 ) -> list:
     """
     Return available (is_available=TRUE) appointment slots.
@@ -52,7 +53,7 @@ def get_available_slots(
             pass
 
     result = df[mask][["date_slot", "specialization", "doctor_name"]].copy()
-    result["date_slot"] = result["date_slot"].dt.strftime("%-m/%-d/%Y %-H:%M")
+    result["date_slot"] = result["date_slot"].dt.strftime("%m/%d/%Y %H:%M").str.replace(r"^0", "", regex=True).str.replace(r"/0", "/", regex=True).str.replace(r" 0", " ", regex=True)
     return result.head(20).to_dict(orient="records")
 
 
@@ -70,7 +71,7 @@ def get_patient_appointments(patient_id: str) -> list:
     df = _load_df()
     mask = df["patient_to_attend"] == str(patient_id).strip()
     result = df[mask][["date_slot", "specialization", "doctor_name", "patient_to_attend"]].copy()
-    result["date_slot"] = result["date_slot"].dt.strftime("%-m/%-d/%Y %-H:%M")
+    result["date_slot"] = result["date_slot"].dt.strftime("%m/%d/%Y %H:%M").str.replace(r"^0", "", regex=True).str.replace(r"/0", "/", regex=True).str.replace(r" 0", " ", regex=True)
     return result.to_dict(orient="records")
 
 
